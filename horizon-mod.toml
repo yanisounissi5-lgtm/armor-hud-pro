@@ -1,13 +1,13 @@
 id = "armor_hud_pro"
 name = "Armor HUD Pro"
 version = "0.1.0"
-description = "Displays armor durability percentages and smart bridge low-block alerts."
+description = "Displays armor durability bars, exact values, low-armor warnings, and smart bridge alerts."
 authors = ["yanisounissi5-lgtm"]
+license = "MIT"
 api = "0.2"
-side = "server"
+side = "client"
 capabilities = ["registries"]
 
-[native]
-game = "26.3"
-horizon = "f1bb66f353cf67f2aa4665293fc75c8d91186fc7"
-mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+[wasm]
+sha512 = "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
