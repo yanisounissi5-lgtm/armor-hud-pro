@@ -20,14 +20,14 @@ jobs:
       - name: Install cargo-horizon-mod for pinned Horizon commit
         run: |
           HORIZON_REV="$(python3 -c 'import tomllib; print(tomllib.load(open("horizon-mod.toml", "rb"))["native"]["horizon"])')"
-          cargo install --locked --git https://github.com/horizon-rust/horizon --rev "$HORIZON_REV" cargo-horizon-mod
+          cargo install --locked --git https://github.com --rev "$HORIZON_REV" cargo-horizon-mod
 
       - name: Fetch pinned SDK
         run: cargo horizon-mod check
 
       - name: Build and verify .hmod package
         run: |
-          cargo horizon-mod build
+          cargo horizon-mod build --wasm
           cargo horizon-mod check target/horizon-mod/armor_hud_pro.hmod
 
       - name: Upload built mod (.hmod)
