@@ -20,9 +20,8 @@ jobs:
         run: |
           cargo install --locked --git "$GITHUB_SERVER_URL/horizon-rust/horizon" cargo-horizon-mod
 
-      - name: Fetch SDK and build .hmod (WebAssembly)
+      - name: Build and verify .hmod (WebAssembly)
         run: |
-          cargo horizon-mod check
           cargo horizon-mod build --wasm
           cargo horizon-mod check target/horizon-mod/armor_hud_pro.hmod
 
