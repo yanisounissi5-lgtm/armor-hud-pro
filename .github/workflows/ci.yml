@@ -14,13 +14,11 @@ jobs:
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
-          components: rustfmt, clippy
           targets: wasm32-unknown-unknown
 
       - name: Install cargo-horizon-mod for pinned Horizon commit
         run: |
-          HORIZON_REV="$(python3 -c 'import tomllib; print(tomllib.load(open("horizon-mod.toml", "rb"))["native"]["horizon"])')"
-          cargo install --locked --git "$GITHUB_SERVER_URL/horizon-rust/horizon" --rev "$HORIZON_REV" cargo-horizon-mod
+          cargo install --locked --git "$GITHUB_SERVER_URL/horizon-rust/horizon" --rev "f1bb66f353cf67f2aa4665293fc75c8d91186fc7" cargo-horizon-mod
 
       - name: Fetch pinned SDK
         run: cargo horizon-mod check
