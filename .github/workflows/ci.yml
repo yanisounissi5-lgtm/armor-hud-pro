@@ -16,16 +16,13 @@ jobs:
         with:
           targets: wasm32-unknown-unknown
 
-      - name: Install cargo-horizon-mod for pinned Horizon commit
+      - name: Install cargo-horizon-mod
         run: |
-          HORIZON_REV="$(python3 -c 'import tomllib; print(tomllib.load(open("horizon-mod.toml", "rb"))["native"]["horizon"])')"
-          cargo install --locked --git "$GITHUB_SERVER_URL/horizon-rust/horizon" --rev "$HORIZON_REV" cargo-horizon-mod
+          cargo install --locked --git "$GITHUB_SERVER_URL/horizon-rust/horizon" cargo-horizon-mod
 
-      - name: Fetch pinned SDK
-        run: cargo horizon-mod check
-
-      - name: Build and verify .hmod package
+      - name: Fetch SDK and build .hmod (WebAssembly)
         run: |
+          cargo horizon-mod check
           cargo horizon-mod build --wasm
           cargo horizon-mod check target/horizon-mod/armor_hud_pro.hmod
 
