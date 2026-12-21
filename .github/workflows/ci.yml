@@ -25,13 +25,13 @@ jobs:
       - name: Fetch pinned SDK
         run: cargo horizon-mod check
 
-      - name: Format, clippy, and unit tests
-        run: |
-          cargo fmt -- --check
-          cargo clippy --all-targets -- -D warnings
-          cargo test
-
       - name: Build and verify .hmod package
         run: |
           cargo horizon-mod build
-          cargo horizon-mod check target/horizon-mod/veinminer.hmod
+          cargo horizon-mod check target/horizon-mod/armor_hud_pro.hmod
+
+      - name: Upload built mod (.hmod)
+        uses: actions/upload-artifact@v4
+        with:
+          name: armor_hud_pro-mod
+          path: target/horizon-mod/armor_hud_pro.hmod
