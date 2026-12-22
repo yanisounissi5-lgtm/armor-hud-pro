@@ -134,7 +134,7 @@ impl Hooks for ArmorHudPro {
         let header_h: f32 = if bridge_alert { 14.0 } else { 0.0 };
         let panel_h: f32 = 8.0 + (slots.len() as f32 * row_h) + header_h;
 
-        let [x, y] = event.corners.place(corner, panel_w, panel_h);
+        let (x, y) = event.corners.place(corner, panel_w, panel_h);
         let draw = &mut *event.draw;
 
         // Translucent HUD background box
