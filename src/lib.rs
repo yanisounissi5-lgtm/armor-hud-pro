@@ -100,7 +100,7 @@ impl ArmorHudPro {
 
         slots.map(|(label, slot)| {
             if let Some(p) = player
-                && let Some(stack) = p.equipped(host, slot)
+                && let Some(stack) = p.equipment(host, slot)
                 && !stack.is_empty()
             {
                 let max = stack.max_damage().unwrap_or(0);
@@ -127,7 +127,7 @@ impl ArmorHudPro {
         let Some(player) = host.local_player() else {
             return ("BRIDGE: SAFE".to_owned(), COLOR_GREEN);
         };
-        let Some(stack) = player.main_hand_item(host) else {
+        let Some(stack) = player.main_hand(host) else {
             return ("BRIDGE: SAFE".to_owned(), COLOR_GREEN);
         };
         if stack.is_empty() {
@@ -154,7 +154,6 @@ impl ArmorHudPro {
         let on_ground = entity.on_ground(host).unwrap_or(true);
         let pos_y = entity.position(host).map(|p| p[1]).unwrap_or(64.0);
 
-        // Check if player is elevated / bridging with fewer than 8 blocks left
         let over_drop = !on_ground || pos_y > 68.0;
         if count < 8 && over_drop {
             (format!("! LOW BLOCKS: {count}"), COLOR_RED)
